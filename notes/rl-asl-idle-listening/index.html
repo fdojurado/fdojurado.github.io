@@ -67,7 +67,7 @@
 </tbody>
 </table>
 <p>There is a catch in the last two rows. A node that skipped the slot does not know if it missed something. RL-ASL solves this by estimating the probability that a child sends in this slot, and by weighting the two rewards with it.</p>
-<p><strong>Where it learns.</strong> Learning on the nodes would take far too long and use the energy we want to save. We trained the table in the Cooja simulator, on a network of five nodes, with several traffic patterns. The final table takes about 5 kB and is stored in the firmware. On the real node, a decision is one table lookup and the table does not change anymore.</p>
+<p><strong>Where it learns.</strong> Learning on the nodes would take far too long and use the energy we want to save. We trained in the Cooja simulator, on a network of five nodes. Each traffic pattern gives its own table, and the tables are then combined into one with a weighted average, called federated averaging. The final table takes about 5 kB and is stored in the firmware. On the real node, a decision is one table lookup and the table does not change anymore.</p>
 <h2 id="what-we-measured">What we measured</h2>
 <p>We ran RL-ASL on real M3 nodes in the FIT IoT-LAB testbed, in the same five-node network and in a larger one that it had not seen during training. The table shows the average power, and the lifetime we estimate from it for a 220 mAh coin cell (Table IV of the paper).</p>
 <table>
